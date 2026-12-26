@@ -150,7 +150,13 @@ def create_frame_img(face_lines):
         x = 28
         for k, parte in enumerate(line.split("½")):
             x += font_ascii.getlength(" ") / 2 if k else 0
-            draw.text((x, start_y + i * line_step), parte, font=font_ascii, fill="#cccccc")
+            y = start_y + i * line_step
+            draw.text((x, y), parte.replace("▃", "_"), font=font_ascii, fill="#cccccc")
+            for j, c in enumerate(parte):
+                if c == "▃":  # relleno propio: Consolas no trae este caracter
+                    x0 = x + font_ascii.getlength(parte[:j])
+                    abajo = draw.textbbox((x0, y), "_", font=font_ascii)[3] - 1
+                    draw.rectangle((round(x0), abajo - 7, round(x0 + font_ascii.getlength(" ")) - 1, abajo), fill="#cccccc")
             x += font_ascii.getlength(parte)
 
     # CMD Output (lado derecho - 11 líneas simétricas)

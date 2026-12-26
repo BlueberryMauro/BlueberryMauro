@@ -16,6 +16,14 @@ def linea_xml(line):
     a, medio, b = escape_xml(line).partition("½")
     return f'{a}<tspan dx="5.5">{b}</tspan>' if medio else a
 
+def relleno_xml(line, y):
+    # Consolas no trae "▃" y el navegador la cambia por otra más ancha.
+    # Se dibuja con varios "_" encimados, 0.4px más arriba cada uno: mide justo lo que una letra.
+    if "▃" not in line:
+        return []
+    capa = "".join("_" if c == "▃" else " " for c in line).rstrip()
+    return [f'<tspan x="28" y="{y - k * 0.4:.1f}">{capa}</tspan>' for k in range(1, 19)]
+
 raw_ascii_top = [
     """    _.~"^~^"~._       """,
     """  .' ,~' ,~' `~'.     """,
@@ -78,8 +86,9 @@ def generate_svg(theme="dark", username="Mauro"):
     # Bottom 5 líneas
     for line in raw_ascii_bottom:
         y = start_y + curr * line_step
-        esc = linea_xml(line)
+        esc = linea_xml(line.replace("▃", "_"))
         ascii_tspans.append(f'<tspan x="28" y="{y:.1f}">{esc}</tspan>')
+        ascii_tspans.extend(relleno_xml(line, y))
         curr += 1
 
     ascii_block = "\n".join(ascii_tspans)
