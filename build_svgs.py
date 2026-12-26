@@ -11,11 +11,17 @@ import os
 def escape_xml(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
+def linea_xml(line):
+    # "½" = medio espacio (5.5px, la mitad de un caracter de Consolas a 20px)
+    a, medio, b = escape_xml(line).partition("½")
+    return f'{a}<tspan dx="5.5">{b}</tspan>' if medio else a
+
 raw_ascii_top = [
-    """    ."``````'.        """,
-    """   /          \\       """,
-    """  /   ________/       """,
-    """  | .' ==  ==|        """
+    """    _.~"^~^"~._       """,
+    """  .' ,~' ,~' `~'.     """,
+    """  ( ~' ,~' ,~'  )     """,
+    """  |:.-~"~"~"~'/       """,
+    """  |:'  ━━  ━━|        """
 ]
 
 raw_eyes = {
@@ -25,10 +31,9 @@ raw_eyes = {
 }
 
 raw_ascii_bottom = [
-    """   |\\      | |        """,
-    """   | \\     _)|        """,
-    """   |\\ \\  ━_━/         """,
-    """.'`| '.`__.'          """,
+    """   |\\     _) |        """,
+    """   | \\  ½━_━ /        """,
+    """.'`|  \\__▃▃_/         """,
     """   \\     |_           """,
     """    '-__ / `-         """
 ]
@@ -54,10 +59,10 @@ def generate_svg(theme="dark", username="Mauro"):
     ascii_tspans = []
     
     curr = 0
-    # Top 4 líneas
+    # Top 5 líneas
     for line in raw_ascii_top:
         y = start_y + curr * line_step
-        ascii_tspans.append(f'<tspan x="28" y="{y:.1f}">{escape_xml(line)}</tspan>')
+        ascii_tspans.append(f'<tspan x="28" y="{y:.1f}">{linea_xml(line)}</tspan>')
         curr += 1
 
     # Animación de ojos (solo centro, izquierda y pestañeo)
@@ -70,10 +75,10 @@ def generate_svg(theme="dark", username="Mauro"):
 <tspan x="28" y="{y_eyes:.1f}" class="eye-blink">{b_esc}</tspan>""")
     curr += 1
 
-    # Bottom 6 líneas
+    # Bottom 5 líneas
     for line in raw_ascii_bottom:
         y = start_y + curr * line_step
-        esc = escape_xml(line)
+        esc = linea_xml(line)
         ascii_tspans.append(f'<tspan x="28" y="{y:.1f}">{esc}</tspan>')
         curr += 1
 
@@ -174,7 +179,7 @@ text, tspan {{ white-space: pre; }}
     return svg
 
 def main():
-    target_dir = r"c:\Users\Lomeli\Downloads\pagit"
+    target_dir = os.path.dirname(os.path.abspath(__file__))
     os.makedirs(target_dir, exist_ok=True)
     
     dark_svg = generate_svg("dark", "Mauro")

@@ -11,41 +11,41 @@ from PIL import Image, ImageDraw, ImageFont
 
 raw_ascii_frames = {
     "center": [
-        """    ."``````'.        """,
-        """   /          \\       """,
-        """  /   ________/       """,
-        """  | .' ==  ==|        """,
+        """    _.~"^~^"~._       """,
+        """  .' ,~' ,~' `~'.     """,
+        """  ( ~' ,~' ,~'  )     """,
+        """  |:.-~"~"~"~'/       """,
+        """  |:'  ━━  ━━|        """,
         """  \\(\\=(_o)^(o)        """,
-        """   |\\      | |        """,
-        """   | \\     _)|        """,
-        """   |\\ \\  ━_━/         """,
-        """.'`| '.`__.'          """,
+        """   |\\     _) |        """,
+        """   | \\  ½━_━ /        """,
+        """.'`|  \\__▃▃_/         """,
         """   \\     |_           """,
         """    '-__ / `-         """
     ],
     "left": [
-        """    ."``````'.        """,
-        """   /          \\       """,
-        """  /   ________/       """,
-        """  | .' ==  ==|        """,
+        """    _.~"^~^"~._       """,
+        """  .' ,~' ,~' `~'.     """,
+        """  ( ~' ,~' ,~'  )     """,
+        """  |:.-~"~"~"~'/       """,
+        """  |:'  ━━  ━━|        """,
         """  \\(\\=(o_)(o_)        """,
-        """   |\\      | |        """,
-        """   | \\     _)|        """,
-        """   |\\ \\  ━_━/         """,
-        """.'`| '.`__.'          """,
+        """   |\\     _) |        """,
+        """   | \\  ½━_━ /        """,
+        """.'`|  \\__▃▃_/         """,
         """   \\     |_           """,
         """    '-__ / `-         """
     ],
     "blink": [
-        """    ."``````'.        """,
-        """   /          \\       """,
-        """  /   ________/       """,
-        """  | .' ==  ==|        """,
+        """    _.~"^~^"~._       """,
+        """  .' ,~' ,~' `~'.     """,
+        """  ( ~' ,~' ,~'  )     """,
+        """  |:.-~"~"~"~'/       """,
+        """  |:'  ━━  ━━|        """,
         """  \\(\\=(__)^(_)        """,
-        """   |\\      | |        """,
-        """   | \\     _)|        """,
-        """   |\\ \\  ━_━/         """,
-        """.'`| '.`__.'          """,
+        """   |\\     _) |        """,
+        """   | \\  ½━_━ /        """,
+        """.'`|  \\__▃▃_/         """,
         """   \\     |_           """,
         """    '-__ / `-         """
     ]
@@ -146,7 +146,12 @@ def create_frame_img(face_lines):
     start_y = 50
     line_step = 23
     for i, line in enumerate(face_lines):
-        draw.text((28, start_y + i * line_step), line, font=font_ascii, fill="#cccccc")
+        # "½" = medio espacio
+        x = 28
+        for k, parte in enumerate(line.split("½")):
+            x += font_ascii.getlength(" ") / 2 if k else 0
+            draw.text((x, start_y + i * line_step), parte, font=font_ascii, fill="#cccccc")
+            x += font_ascii.getlength(parte)
 
     # CMD Output (lado derecho - 11 líneas simétricas)
     rx = 270
@@ -188,7 +193,7 @@ def main():
         imgs.append(create_frame_img(raw_ascii_frames[state]))
         durations.append(dur)
 
-    target_dir = r"c:\Users\Lomeli\Downloads\pagit"
+    target_dir = os.path.dirname(os.path.abspath(__file__))
     out_gif = os.path.join(target_dir, "profile_animated.gif")
     imgs[0].save(
         out_gif,

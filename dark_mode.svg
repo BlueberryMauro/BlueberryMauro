@@ -71,17 +71,17 @@ text, tspan { white-space: pre; }
 
 <!-- LADO IZQUIERDO: Retrato ASCII Mejorado (Consolas 15pt / 20px exacta a Bloc de Notas) -->
 <text x="28" y="66" class="ascii">
-<tspan x="28" y="66.0">    ."``````'.        </tspan>
-<tspan x="28" y="89.0">   /          \       </tspan>
-<tspan x="28" y="112.0">  /   ________/       </tspan>
-<tspan x="28" y="135.0">  | .' ==  ==|        </tspan>
-<tspan x="28" y="158.0" class="eye-center">  \(\=(_o)^(o)        </tspan>
-<tspan x="28" y="158.0" class="eye-left">  \(\=(o_)(o_)        </tspan>
-<tspan x="28" y="158.0" class="eye-blink">  \(\=(__)^(_)        </tspan>
-<tspan x="28" y="181.0">   |\      | |        </tspan>
-<tspan x="28" y="204.0">   | \     _)|        </tspan>
-<tspan x="28" y="227.0">   |\ \  ━_━/         </tspan>
-<tspan x="28" y="250.0">.'`| '.`__.'          </tspan>
+<tspan x="28" y="66.0">    _.~"^~^"~._       </tspan>
+<tspan x="28" y="89.0">  .' ,~' ,~' `~'.     </tspan>
+<tspan x="28" y="112.0">  ( ~' ,~' ,~'  )     </tspan>
+<tspan x="28" y="135.0">  |:.-~"~"~"~'/       </tspan>
+<tspan x="28" y="158.0">  |:'  ━━  ━━|        </tspan>
+<tspan x="28" y="181.0" class="eye-center">  \(\=(_o)^(o)        </tspan>
+<tspan x="28" y="181.0" class="eye-left">  \(\=(o_)(o_)        </tspan>
+<tspan x="28" y="181.0" class="eye-blink">  \(\=(__)^(_)        </tspan>
+<tspan x="28" y="204.0">   |\     _) |        </tspan>
+<tspan x="28" y="227.0">   | \  <tspan dx="5.5">━_━ /        </tspan></tspan>
+<tspan x="28" y="250.0">.'`|  \__▃▃_/         </tspan>
 <tspan x="28" y="273.0">   \     |_           </tspan>
 <tspan x="28" y="296.0">    '-__ / `-         </tspan>
 </text>
