@@ -113,9 +113,9 @@ text, tspan { white-space: pre; }
 <tspan x="270" y="158.0"><tspan class="prop">Stack</tspan>       : <tspan class="text">Python, Rust, TypeScript, PHP, MySQL</tspan></tspan>
 <tspan x="270" y="181.0"><tspan class="prop">CoreSkills</tspan>  : <tspan class="text">Backend, Systems, Fullstack &amp; DB</tspan></tspan>
 <tspan x="270" y="204.0" class="muted">----------------------------------------------------</tspan>
-<tspan x="270" y="227.0"><tspan class="prop">Repos</tspan>       : <tspan class="text" id="repos_val">5</tspan></tspan>
-<tspan x="270" y="250.0"><tspan class="prop">Commits</tspan>     : <tspan class="text" id="commits_val">149</tspan></tspan>
+<tspan x="270" y="227.0"><tspan class="prop">Repos</tspan>       : <tspan class="text" id="repos_val">6</tspan></tspan>
+<tspan x="270" y="250.0"><tspan class="prop">Commits</tspan>     : <tspan class="text" id="commits_val">163</tspan></tspan>
 <tspan x="270" y="273.0"><tspan class="prop">Stars</tspan>       : <tspan class="text" id="stars_val">6</tspan></tspan>
-<tspan x="270" y="296.0"><tspan class="prop">TotalLOC</tspan>    : <tspan class="text" id="loc_val">1,457,475</tspan></tspan>
+<tspan x="270" y="296.0"><tspan class="prop">TotalLOC</tspan>    : <tspan class="text" id="loc_val">1,531,800</tspan></tspan>
 </text>
 </svg>
